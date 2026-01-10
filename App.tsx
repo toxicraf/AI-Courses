@@ -13,13 +13,12 @@ const App: React.FC = () => {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
-  // Initialize data from DB
   useEffect(() => {
     const loadedTopics = db.getTopics();
     const loadedLessons = db.getLessons();
     setTopics(loadedTopics);
     setLessons(loadedLessons);
-    if (loadedTopics.length > 0) {
+    if (loadedTopics.length > 0 && !selectedTopicId) {
       setSelectedTopicId(loadedTopics[0].id);
     }
   }, []);
@@ -27,6 +26,9 @@ const App: React.FC = () => {
   const handleUpdateTopics = (newTopics: Topic[]) => {
     setTopics(newTopics);
     db.saveTopics(newTopics);
+    if (selectedTopicId && !newTopics.find(t => t.id === selectedTopicId)) {
+      setSelectedTopicId(newTopics[0]?.id || null);
+    }
   };
 
   const handleUpdateLessons = (newLessons: Lesson[]) => {
@@ -43,9 +45,9 @@ const App: React.FC = () => {
       onToggleView={() => setViewMode(prev => prev === 'admin' ? 'client' : 'admin')}
     >
       {viewMode === 'admin' ? (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="flex flex-col space-y-2">
-            <h2 className="text-3xl font-bold text-slate-900">Backend Management</h2>
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Backend Management</h2>
             <p className="text-slate-500">Manage your course curriculum, topics, and AI-powered lesson metadata.</p>
           </div>
           <AdminPanel 
@@ -56,12 +58,12 @@ const App: React.FC = () => {
           />
         </div>
       ) : (
-        <div className="space-y-12 animate-in fade-in duration-700">
-          <section className="text-center space-y-4 max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+        <div className="space-y-12 animate-in fade-in duration-1000">
+          <section className="text-center space-y-4 max-w-3xl mx-auto py-10">
+            <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
               Master the World of <span className="text-indigo-600">AI</span>
             </h2>
-            <p className="text-lg text-slate-600">
+            <p className="text-lg text-slate-600 font-medium">
               Explore curated video lessons on the most revolutionary technologies of our time. 
               Choose a path below to start your journey.
             </p>
@@ -78,11 +80,15 @@ const App: React.FC = () => {
           <hr className="border-slate-200" />
 
           <section className="min-h-[400px]">
-            {selectedTopicId && (
+            {selectedTopicId ? (
               <LessonList 
                 lessons={filteredLessons} 
                 topicTitle={selectedTopic?.title || ''} 
               />
+            ) : (
+              <div className="text-center py-20 text-slate-400">
+                Select a topic to view available lessons.
+              </div>
             )}
           </section>
         </div>

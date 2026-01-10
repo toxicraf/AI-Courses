@@ -1,12 +1,15 @@
 
 {
   "name": "nexus-ai-academy",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "vite-dev": "vite",
+    "vite-build": "vite build"
   },
   "dependencies": {
     "next": "15.1.0",
@@ -15,6 +18,8 @@
     "@google/genai": "^1.35.0"
   },
   "devDependencies": {
+    "vite": "^6.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.0.0",
     "@types/node": "^20.0.0",
     "@types/react": "^19.0.0",
