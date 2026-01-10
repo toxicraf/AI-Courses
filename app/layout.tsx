@@ -1,4 +1,6 @@
 
+// Added React import to resolve 'Cannot find namespace React' error for React.ReactNode
+import React from 'react';
 import type { Metadata } from 'next'
 import './globals.css'
 
